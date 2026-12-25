@@ -1,0 +1,59 @@
+name: ParsDiag icons
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/icons.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  icons:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Regenerate icons from Mac/iOS master
+        run: |
+          MASTER="ParsDiagIOS/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
+          ls -la "$MASTER"
+          gen() {
+            mkdir -p "$(dirname "$2")"
+            sips -z "$1" "$1" "$MASTER" --out "$2"
+          }
+          gen 1024 docs/assets/icon.png
+          gen 512 docs/assets/icon-512.png
+          gen 192 docs/assets/icon-192.png
+          gen 64 docs/assets/favicon-64.png
+          gen 32 docs/assets/favicon-32.png
+          gen 180 docs/assets/apple-touch-icon.png
+          gen 256 docs/app/assets/icon.png
+          gen 512 docs/app/assets/icon-512.png
+          gen 192 docs/app/assets/icon-192.png
+          gen 256 ParsDiagWindows/renderer/assets/icon.png
+          gen 512 ParsDiagAndroid/src/main/ic_launcher-web.png
+          gen 192 ParsDiagAndroid/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          gen 432 ParsDiagAndroid/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
+          gen 432 ParsDiagAndroid/src/main/res/mipmap-xxxhdpi/ic_launcher_background.png
+          echo "Existing launcher icons (all densities + plugin):"
+          find ParsDiagAndroid/src/main/res plugin -type f -name 'ic_launcher*.png' 2>/dev/null | sort
+          for f in $(find ParsDiagAndroid/src/main/res plugin -type f -name 'ic_launcher*.png' 2>/dev/null); do
+            w=$(sips -g pixelWidth "$f" | awk '/pixelWidth/{print $2}')
+            echo "$f -> ${w}px"
+            if [ -n "$w" ]; then sips -z "$w" "$w" "$MASTER" --out "$f"; fi
+          done
+      - name: Commit icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f docs/assets/icon.png docs/assets/icon-512.png docs/assets/icon-192.png docs/assets/favicon-64.png docs/assets/favicon-32.png docs/assets/apple-touch-icon.png docs/app/assets/icon.png docs/app/assets/icon-512.png docs/app/assets/icon-192.png ParsDiagWindows/renderer/assets/icon.png ParsDiagAndroid/src/main/ic_launcher-web.png
+          git add -f ParsDiagAndroid/src/main/res plugin || true
+          git status --short
+          if git diff --cached --quiet; then
+            echo "No icon changes to commit."
+          else
+            git commit -m "Unify app icons with Mac icon"
+            git push
+          fi
