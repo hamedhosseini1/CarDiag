@@ -35,3 +35,38 @@ jobs:
             git commit -m "Add ParsDiag screenshots"
             git push
           fi
+
+  android-screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Render Android mobile screenshots
+        run: |
+          rm -f screenshots/*.png
+          chmod +x gradlew
+          ./gradlew :ParsDiagAndroid:testDebugUnitTest --tests "*ScreenshotTest*"
+          ls -la screenshots/
+      - name: Copy mobile screenshots into repo
+        run: |
+          mkdir -p docs/assets/screenshots/mobile screenshots/mobile
+          cp screenshots/*.png docs/assets/screenshots/mobile/
+          cp screenshots/*.png screenshots/mobile/
+          ls -la docs/assets/screenshots/mobile/ screenshots/mobile/
+      - name: Commit mobile screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -- screenshots/*.png || true
+          git add -f docs/assets/screenshots/mobile screenshots/mobile
+          git status --short
+          if git diff --cached --quiet; then
+            echo "No mobile screenshot changes to commit."
+          else
+            git commit -m "Add ParsDiag mobile screenshots"
+            git pull --rebase origin main || true
+            git push
+          fi
