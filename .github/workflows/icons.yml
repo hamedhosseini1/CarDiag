@@ -12,38 +12,46 @@ permissions:
 
 jobs:
   icons:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - name: Regenerate icons from Mac/iOS master
         run: |
-          MASTER="ParsDiagIOS/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
-          ls -la "$MASTER"
-          gen() {
-            mkdir -p "$(dirname "$2")"
-            sips -z "$1" "$1" "$MASTER" --out "$2"
-          }
-          gen 1024 docs/assets/icon.png
-          gen 512 docs/assets/icon-512.png
-          gen 192 docs/assets/icon-192.png
-          gen 64 docs/assets/favicon-64.png
-          gen 32 docs/assets/favicon-32.png
-          gen 180 docs/assets/apple-touch-icon.png
-          gen 256 docs/app/assets/icon.png
-          gen 512 docs/app/assets/icon-512.png
-          gen 192 docs/app/assets/icon-192.png
-          gen 256 ParsDiagWindows/renderer/assets/icon.png
-          gen 512 ParsDiagAndroid/src/main/ic_launcher-web.png
-          gen 192 ParsDiagAndroid/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-          gen 432 ParsDiagAndroid/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
-          gen 432 ParsDiagAndroid/src/main/res/mipmap-xxxhdpi/ic_launcher_background.png
-          echo "Existing launcher icons (all densities + plugin):"
-          find ParsDiagAndroid/src/main/res plugin -type f -name 'ic_launcher*.png' 2>/dev/null | sort
-          for f in $(find ParsDiagAndroid/src/main/res plugin -type f -name 'ic_launcher*.png' 2>/dev/null); do
-            w=$(sips -g pixelWidth "$f" | awk '/pixelWidth/{print $2}')
-            echo "$f -> ${w}px"
-            if [ -n "$w" ]; then sips -z "$w" "$w" "$MASTER" --out "$f"; fi
-          done
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image
+          import os, glob
+          master = "ParsDiagIOS/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
+          img = Image.open(master).convert("RGBA")
+          print(master, img.size)
+          targets = [
+              (1024, "docs/assets/icon.png"),
+              (512, "docs/assets/icon-512.png"),
+              (192, "docs/assets/icon-192.png"),
+              (64, "docs/assets/favicon-64.png"),
+              (32, "docs/assets/favicon-32.png"),
+              (180, "docs/assets/apple-touch-icon.png"),
+              (256, "docs/app/assets/icon.png"),
+              (512, "docs/app/assets/icon-512.png"),
+              (192, "docs/app/assets/icon-192.png"),
+              (256, "ParsDiagWindows/renderer/assets/icon.png"),
+              (512, "ParsDiagAndroid/src/main/ic_launcher-web.png"),
+              (192, "ParsDiagAndroid/src/main/res/mipmap-xxxhdpi/ic_launcher.png"),
+              (432, "ParsDiagAndroid/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png"),
+              (432, "ParsDiagAndroid/src/main/res/mipmap-xxxhdpi/ic_launcher_background.png"),
+          ]
+          for size, path in targets:
+              os.makedirs(os.path.dirname(path), exist_ok=True)
+              img.resize((size, size), Image.LANCZOS).save(path)
+              print(path, size)
+          found = sorted(glob.glob("ParsDiagAndroid/src/main/res/**/ic_launcher*.png", recursive=True) + glob.glob("plugin/**/ic_launcher*.png", recursive=True))
+          print("Existing launcher icons:", found)
+          for path in found:
+              with Image.open(path) as old:
+                  w = old.size[0]
+              img.resize((w, w), Image.LANCZOS).save(path)
+              print(path, w)
+          PY
       - name: Commit icons
         run: |
           git config user.name "github-actions[bot]"
@@ -55,5 +63,6 @@ jobs:
             echo "No icon changes to commit."
           else
             git commit -m "Unify app icons with Mac icon"
+            git pull --rebase origin main || true
             git push
           fi
