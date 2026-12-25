@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>fa</string>
+	<key>CFBundleDisplayName</key>
+	<string>ParsDiag</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>fa</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>برای اتصال به دانگل‌های OBD-II بلوتوث کم‌مصرف (BLE) و خواندن اطلاعات خودرو به بلوتوث نیاز است.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>برای اتصال به دانگل‌های OBD-II بلوتوث کم‌مصرف (BLE) و خواندن اطلاعات خودرو به بلوتوث نیاز است.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>برای اتصال به دانگل WiFi OBD-II در شبکه محلی و خواندن اطلاعات خودرو به دسترسی شبکه محلی نیاز است.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>vazirmatn_regular.ttf</string>
+		<string>vazirmatn_medium.ttf</string>
+		<string>vazirmatn_bold.ttf</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+</dict>
+</plist>

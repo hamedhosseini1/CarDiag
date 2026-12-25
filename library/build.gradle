@@ -1,0 +1,38 @@
+apply plugin: 'java'
+
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+compileJava {
+    options.incremental = true
+}
+
+sourceSets {
+    main {
+        java {
+            exclude(
+                    'com/parsdiag/common/res',
+                    'com/parsdiag/pvs/gui',
+                    'com/parsdiag/prot/gui',
+                    'com/parsdiag/ecu/gui',
+                    'com/parsdiag/ecu/prot/vag',
+            )
+        }
+        resources {
+            srcDirs("src/main/java")
+            include('com/parsdiag/ecu/prot/obd/res/*')
+        }
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

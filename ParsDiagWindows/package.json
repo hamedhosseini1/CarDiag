@@ -1,0 +1,21 @@
+{
+  "name": "parsdiag-windows",
+  "productName": "ParsDiag",
+  "version": "1.0.0",
+  "description": "ParsDiag — Persian OBD-II diagnostics app for Windows (ELM327, classic Bluetooth SPP, BLE, WiFi)",
+  "main": "main.js",
+  "author": "ParsDiag",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/",
+    "snapshot": "PARSDIAG_SNAPSHOT=1 electron .",
+    "e2e": "node scripts/e2e.js",
+    "package": "node scripts/package.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.0"
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0B3B60" />
+  <meta name="description" content="وب‌اپ ParsDiag — برنامهٔ فارسی تشخیص خودرو OBD-II برای دانگل‌های ELM327؛ حالت نمایشی، Web Bluetooth و Web Serial." />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>ParsDiag وب‌اپ — تشخیص هوشمند OBD-II</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/modals.css" />
+  <link rel="stylesheet" href="css/web.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <main id="main"></main>
+  <div id="modal-root"></div>
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+  <!-- Core modules (shared with the Node test-suite) -->
+  <script src="js/protocol.js"></script>
+  <script src="js/formatters.js"></script>
+  <script src="js/dtc-bank.js"></script>
+  <script src="js/pids.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/transports.js"></script>
+  <script src="js/client.js"></script>
+  <!-- UI -->
+  <script src="js/icons.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/views-connect.js"></script>
+  <script src="js/views-main.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

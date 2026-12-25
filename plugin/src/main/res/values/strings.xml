@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="configure">Configure</string>
+    <string name="perform_action">Perform action</string>
+    <string name="identify_plugins">Identify plugins</string>
+    <string name="app_name" translatable="false">ParsDiag plugin framework</string>
+    <string name="copyright_notice" translatable="false">Copyright © 2019 by fr3ts0n</string>
+</resources>

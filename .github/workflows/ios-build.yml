@@ -1,0 +1,36 @@
+name: iOS Unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ParsDiagIOS/**"
+      - ".github/workflows/ios-build.yml"
+
+jobs:
+  build-ios:
+    name: Build ParsDiag iOS (unsigned)
+    runs-on: macos-14
+    defaults:
+      run:
+        working-directory: ParsDiagIOS
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Show Xcode version
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos || true
+
+      - name: Run shared core tests
+        run: bash scripts/run_core_tests.sh
+
+      - name: Build unsigned IPA
+        run: bash scripts/build_ios.sh
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ParsDiag-ios-unsigned-ipa
+          path: ParsDiagIOS/build/ParsDiag-ios-1.0.0-unsigned.ipa
+          if-no-files-found: error

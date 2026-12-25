@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="row_activated">#80808080</color>
+
+    <color name="cd_bg">#F3F6FA</color>
+    <color name="cd_surface">#FFFFFF</color>
+    <color name="cd_primary">#0B3B60</color>
+    <color name="cd_primary_dark">#082A45</color>
+    <color name="cd_accent">#0EA5C6</color>
+    <color name="cd_teal">#0F9D8A</color>
+    <color name="cd_text">#0F172A</color>
+    <color name="cd_muted">#64748B</color>
+    <color name="cd_border">#E2E8F0</color>
+    <color name="cd_danger">#DC2626</color>
+    <color name="cd_success">#16A34A</color>
+    <color name="cd_warning">#D97706</color>
+    <color name="cd_soft_blue">#E0F2FE</color>
+</resources>

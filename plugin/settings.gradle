@@ -1,0 +1,29 @@
+// Top-level build file for the standalone plugin module.
+pluginManagement {
+    repositories {
+        mavenCentral()
+        google()
+        maven { url = 'https://jitpack.io' }
+    }
+    buildscript {
+        repositories {
+            mavenCentral()
+            google()
+        }
+        dependencies {
+            classpath 'com.android.tools.build:gradle:9.3.1'
+        }
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven { url = 'https://jitpack.io' }
+    }
+}
+
+rootProject.name = "ParsDiagPlugin"
+include ':'

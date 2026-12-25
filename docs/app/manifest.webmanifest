@@ -1,0 +1,16 @@
+{
+  "name": "ParsDiag وب‌اپ — تشخیص هوشمند OBD-II",
+  "short_name": "ParsDiag",
+  "description": "برنامهٔ فارسی تشخیص خودرو با دانگل‌های ELM327؛ حالت نمایشی، Web Bluetooth و Web Serial.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F8FB",
+  "theme_color": "#0B3B60",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

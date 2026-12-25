@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hamedhosseini1.github.io/ParsDiag/sitemap.xml

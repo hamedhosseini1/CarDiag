@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="translation_credits">بومی‌سازی فارسی: ParsDiag</string>
+    <string name="app_description">برنامه تشخیص عیب خودرو OBD برای آداپتور بلوتوث ELM327</string>
+    <string name="copied_to_clipboard">در کلیپ‌بورد کپی شد</string>
+    <string name="title_connecting">در حال اتصال…</string>
+    <string name="title_connected_to">متصل به %s</string>
+    <string name="logo">لوگو</string>
+    <string name="back_again_to_exit">برای بستن برنامه دوباره دکمه بازگشت را بزنید</string>
+    <string name="action_connect">اتصال</string>
+    <string name="obd_none">بدون سرویس</string>
+    <string name="obd_services">سرویس‌های OBD</string>
+    <string name="obd_veh_info">اطلاعات خودرو OBD</string>
+    <string name="obd_data">داده‌های OBD</string>
+    <string name="service_freezeframes">فریم‌های انجماد OBD</string>
+    <string name="service_testcontrol">کنترل تست OBD</string>
+    <string name="obd_codes">کدهای خطای OBD</string>
+    <string name="obd_permanentcodes">کدهای خطای OBD (دائم)</string>
+    <string name="obd_pendingcodes">کدهای خطای OBD (در انتظار)</string>
+    <string name="obd_clearcodes">پاک کردن کدهای خطا</string>
+    <string name="obd_clear_info">این کار MIL را بازنشانی کرده و تمام اطلاعات تشخیصی مرتبط با آلایندگی را پاک می‌کند، از جمله:\n
+ - کدهای خطای تشخیصی\n
+ - داده‌های فریم انجماد\n
+ - داده‌های تست سنسور اکسیژن\n
+ - وضعیت تست‌های نظارتی سیستم\n
+ - نتایج تست‌های نظارتی خودرو\n
+ - مسافت طی‌شده در زمان فعال بودن MIL\n
+ - تعداد گرم‌شدن موتور از زمان پاک شدن DTC\n
+ - مسافت طی‌شده از زمان پاک شدن DTC\n
+ - زمان کارکرد موتور در زمان فعال بودن MIL\n
+ - زمان سپری‌شده از پاک شدن DTC\n\n
+ممکن است اقدامات پاک‌سازی/بازنشانی دیگری مختص سازنده خودرو انجام شود.\n
+از دست رفتن داده‌ها ممکن است باعث شود خودرو برای مدت کوتاهی بد کار کند\n
+تا زمانی که ECU خود را دوباره کالیبره کند.</string>
+    <string name="obd_test_progress">کنترل تست OBD در حال انجام است.\n
+        لطفاً واکنش خودرو را بررسی کنید.</string>
+    <string name="obd_test_confirm">کنترل تست OBD درخواست شد.\n\n
+        کنترل تست درخواستی ممکن است ایجاد کند:\n
+        - حرکت خودرو\n
+        - دود اگزوز\n
+        - دمای بالای اگزوز\n
+        - صدای بلند موتور\n
+        - بخار سوخت\n
+        - و موارد دیگر.\n\n
+        لطفاً برای انجام این کنترل تست با مسئولیت خود و فقط در محیط امن آزمایشی تأیید کنید!</string>
+    <string name="select_device">انتخاب آداپتور</string>
+    <string name="select_ble_device">انتخاب آداپتور BLE</string>
+    <string name="none_paired">هیچ دستگاهی جفت نشده است</string>
+    <string name="none_found">هیچ دستگاهی پیدا نشد</string>
+    <string name="title_paired_devices">دستگاه‌های جفت‌شده</string>
+    <string name="send_to">ارسال به</string>
+    <string name="share">اشتراک‌گذاری</string>
+    <string name="time">زمان [ثانیه]</string>
+    <string name="chart">نمودار</string>
+    <string name="demo_stopped">حالت نمایشی متوقف شد</string>
+    <string name="demo_started">حالت نمایشی شروع شد</string>
+    <string name="snapshot">عکس لحظه‌ای</string>
+    <string name="save">ذخیره اندازه‌گیری</string>
+    <string name="load">بارگذاری اندازه‌گیری</string>
+    <string name="saved_data">داده‌های ذخیره‌شده</string>
+    <string name="no_obd_files_found">هیچ فایل OBD پیدا نشد</string>
+    <string name="loaded">بارگذاری شد</string>
+    <string name="saved">ذخیره شد</string>
+    <string name="connected_to">"متصل به "</string>
+    <string name="demo">نمایشی…</string>
+    <string name="saving_data">در حال ذخیره داده…</string>
+    <string name="loading_data">در حال بارگذاری داده…</string>
+    <string name="dashboard">داشبورد</string>
+    <string name="hud">نمایشگر روی شیشه (HUD)</string>
+    <string name="filter">فیلتر انتخاب شد</string>
+    <string name="settings">تنظیمات</string>
+    <string name="common_settings">تنظیمات عمومی</string>
+    <string name="measure_system_description">سیستم واحدهای اندازه‌گیری (متریک / امپریال)</string>
+    <string name="measure_system">واحدهای اندازه‌گیری</string>
+    <string name="metric">متریک</string>
+    <string name="imperial">امپریال</string>
+    <string name="items_for_display">موارد داده برای نمایش</string>
+    <string name="items_for_display_descr">انتخاب تمام موارد داده برای نمایش…</string>
+    <string name="debugging">اشکال‌زدایی</string>
+    <string name="open_log_dir">باز کردن پوشه گزارش</string>
+    <string name="open_log_dir_description">باز کردن پوشه گزارش در مدیر فایل</string>
+    <string name="log_dir_not_found">پوشه گزارش پیدا نشد — ابتدا گزارش‌گیری را فعال و برنامه را دوباره اجرا کنید</string>
+    <string name="log_dir_no_app">مدیر فایل پیدا نشد — مسیر در کلیپ‌بورد کپی شد</string>
+    <string name="logging_level">سطح گزارش‌گیری</string>
+    <string name="logging_level_description">سطح جزئیات ثبت‌شده در فایل گزارش اشکال‌زدایی</string>
+    <string name="last_elm">اتصال مجدد به آخرین آداپتور ELM</string>
+    <string name="last_ecu">اتصال مجدد به آخرین ECU</string>
+    <string name="last_service">آخرین سرویس OBD</string>
+    <string name="last_data_items">آخرین موارد داده انتخاب‌شده</string>
+    <string name="last_view_mode">آخرین حالت نمایش داده</string>
+    <string name="keep_screen_on">روشن نگه داشتن صفحه اصلی</string>
+    <string name="keep_screen_on_description">اگر صفحه اصلی یا داده نمایش داده می‌شود، صفحه را خاموش نکن</string>
+    <string name="development_options">گزینه‌های توسعه</string>
+    <string name="dev_opt_description">گزینه‌هایی برای اشکال‌زدایی و شخصی‌سازی</string>
+    <string name="extension_files">فایل‌های شخصی‌سازی پروتکل (CSV)</string>
+    <string name="conversions">تبدیل‌های داده</string>
+    <string name="data_items">موارد داده</string>
+    <string name="select_extension">انتخاب فایل افزونه csv…</string>
+    <string name="extension_loading">بارگذاری شخصی‌سازی</string>
+    <string name="check_cust_settings">لطفاً تنظیمات شخصی‌سازی خود را بررسی کنید\n</string>
+    <string name="obd_options">گزینه‌های OBD </string>
+    <string name="obd_opt_description">گزینه‌هایی برای پروتکل OBD / ارتباط با خودرو </string>
+    <string name="select_protocol">پروتکل OBD ترجیحی </string>
+    <string name="plugin_manager">مدیر افزونه‌ها</string>
+    <string name="configure">پیکربندی</string>
+    <string name="select_fault_code">انتخاب کد خطا…</string>
+    <string name="select_medium">نوع آداپتور…</string>
+    <string name="devices_found">%d دستگاه USB پیدا شد</string>
+    <string name="no_paired_devices">هیچ دستگاه جفت‌شده‌ای پیدا نشد. ابتدا یک دستگاه را در تنظیمات بلوتوث جفت کنید.</string>
+    <string name="no_ble_devices_found">هیچ دستگاهی در نزدیکی پیدا نشد.</string>
+    <string name="no_usb_devices_found">هیچ دستگاه USB پیدا نشد.</string>
+    <string name="min_elm_timeout">حداقل مهلت ELM [میلی‌ثانیه]</string>
+    <string name="unabletoconnect">امکان اتصال دستگاه وجود ندارد</string>
+    <string name="connectionlost">اتصال دستگاه قطع شد</string>
+    <string name="elm_timeout_descr">حداقل مهلت انتظار [میلی‌ثانیه] برای پاسخ‌های ELM</string>
+    <string name="day_night_mode">حالت نمایش روز/شب</string>
+    <string name="theme_mode">تم</string>
+    <string name="theme_mode_description">پیروی از تم سیستم، یا اجبار حالت روشن یا تاریک</string>
+    <string name="disable_elm_cmds">دستورهای غیرفعال‌شده ELM</string>
+    <string name="disable_elm_cmds_descr">فعال/غیرفعال کردن دستورهای ELM</string>
+    <string name="elm_adaptive_timing">زمان‌بندی سازگار ELM</string>
+    <string name="elm_adaptive_timing_descr">اجازه مدیریت زمان‌بندی سازگار در درایورهای ELM؟</string>
+    <string name="elm_reset_on_nrc">بازنشانی در NRC</string>
+    <string name="elm_reset_on_nrc_descr">بازنشانی آداپتور ELM در خطای NRC؟</string>
+    <string name="select_ecu_addr">انتخاب آدرس ECU…</string>
+    <string name="disconnect">قطع اتصال</string>
+    <string name="reset_preselections">بازنشانی انتخاب‌های قبلی</string>
+    <string name="use_last_settings_description">استفاده از آخرین تنظیمات هنگام شروع (آدرس BT، آدرس ECU، موارد نمایش…) </string>
+    <string name="use_last_settings">استفاده از آخرین تنظیمات</string>
+    <string name="common_settings_description">تنظیمات عمومی برای کنترل برنامه</string>
+    <string name="secure_connect">اتصال امن</string>
+    <string name="secure_connect_description">استفاده از اتصال بلوتوث رمزگذاری‌شده</string>
+    <string name="elm_options">گزینه‌های ELM</string>
+    <string name="elm_custom_init">راه‌اندازی سفارشی ELM</string>
+    <string name="elm_custom_init_descr">دستورهای راه‌اندازی سفارشی ELM</string>
+    <string name="UNDEFINED">تعریف‌نشده</string>
+    <string name="INITIALIZING">در حال راه‌اندازی…</string>
+    <string name="INITIALIZED">راه‌اندازی شد</string>
+    <string name="ECU_DETECT">تشخیص ECU…</string>
+    <string name="ECU_DETECTED">ECU شناسایی شد</string>
+    <string name="CONNECTING">در حال اتصال…</string>
+    <string name="CONNECTED">متصل</string>
+    <string name="NODATA">داده‌ای نیست</string>
+    <string name="STOPPED">متوقف</string>
+    <string name="DISCONNECTED">قطع‌شده</string>
+    <string name="BUSERROR">خطای باس</string>
+    <string name="DATAERROR">خطای داده</string>
+    <string name="RXERROR">خطای دریافت</string>
+    <string name="ERROR">خطا</string>
+    <string name="obd_error">خطای پروتکل OBD</string>
+    <string name="device_address_description">آدرس IP شبکه دستگاه ELM</string>
+    <string name="device_address">آدرس IP ELM</string>
+    <string name="device_port_description">پورت شبکه دستگاه ELM</string>
+    <string name="device_port">پورت IP ELM</string>
+    <string name="data_disable_max">حد غیرفعال‌سازی موارد داده</string>
+    <string name="data_disable_max_description">تعداد پاسخ‌های نامعتبر متوالی داده قبل از غیرفعال شدن مورد</string>
+    <string name="autohide_toolbar">پنهان کردن نوار ابزار</string>
+    <string name="autohide_toolbar_description">پنهان کردن خودکار نوار ابزار پس از مدتی بدون فعالیت</string>
+    <string name="autohide_delay">تأخیر پنهان شدن نوار ابزار [ثانیه]</string>
+    <string name="autohide_delay_description">تأخیر بر حسب ثانیه بدون فعالیت، قبل از پنهان شدن نوار ابزار</string>
+    <string name="csv_export_options">گزینه‌های خروجی CSV</string>
+    <string name="csv_export_description">گزینه‌هایی برای قالب‌بندی فایل‌های خروجی CSV</string>
+    <string name="csv_field_delimiter">جداکننده فیلد CSV</string>
+    <string name="csv_field_delimiter_description">کاراکتر(های) جداکننده بین فیلدهای داده CSV</string>
+    <string name="csv_rec_delimiter">جداکننده رکورد CSV</string>
+    <string name="csv_rec_delimiter_description">کاراکتر(های) جداکننده بین رکوردهای داده CSV</string>
+    <string name="csv_text_quoted">متن CSV داخل نقل‌قول</string>
+    <string name="csv_text_quoted_description">فیلدهای متنی CSV داخل نقل‌قول قرار می‌گیرند</string>
+    <string name="tab">TAB</string>
+    <string name="comma">کاما</string>
+    <string name="semicolon">سمی‌کولون</string>
+    <string name="send_after_export">ارسال پس از خروجی</string>
+    <string name="send_after_export_descr">درخواست ارسال فایل CSV بلافاصله پس از خروجی؟</string>
+    <string name="toolbar_overlay">نمایش به صورت روی‌هم</string>
+    <string name="toolbar_overlay_sum">نمایش نوار ابزار روی صفحه اصلی</string>
+    <string name="license">مجوزها…</string>
+    <string name="donation">حمایت از پروژه…</string>
+    <string name="libraries">کتابخانه‌ها…</string>
+    <string name="libraries_sum">کتابخانه‌های استفاده‌شده در پروژه…</string>
+    <string name="release_history">تاریخچه نسخه‌ها…</string>
+    <string name="graphic_design">طراحی گرافیک</string>
+    <string name="long_press_dfc_hint">برای جستجوی آنلاین کد خطا، آن را طولانی فشار دهید…</string>
+    <string name="comm_baudrate">نرخ باود ELM</string>
+    <string name="comm_baudrate_description">سرعت ارتباط سریال USB</string>
+    <string name="full_screen_display">نمایش تمام‌صفحه</string>
+    <string name="full_screen_display_description">استفاده از تمام صفحه برای نمایش برنامه</string>
+    <string name="display_color">رنگ نمایش</string>
+    <string name="customize_display">شخصی‌سازی نمایش داده</string>
+    <string name="display_range">محدوده نمایش</string>
+    <string name="reset_default">پیش‌فرض</string>
+    <string name="update_period_s">دوره به‌روزرسانی [ثانیه]</string>
+    <string name="language_selection_description">انتخاب زبان برنامه</string>
+    <string name="language_system_default">پیش‌فرض سیستم</string>
+    <string name="restart_required">برای اعمال تغییر زبان، راه‌اندازی مجدد لازم است</string>
+    <string-array name="logging_options_display">
+        <item>خاموش — بدون گزارش‌گیری</item>
+        <item>SEVERE — فقط خطاها</item>
+        <item>WARNING — خطاها و هشدارها</item>
+        <item>INFO — اطلاعات استاندارد تشخیصی</item>
+        <item>CONFIG — پیام‌های پیکربندی</item>
+        <item>FINE — اشکال‌زدایی دقیق (ممکن است بر عملکرد تأثیر بگذارد)</item>
+        <item>FINER — اشکال‌زدایی دقیق‌تر</item>
+        <item>FINEST — حداکثر جزئیات (ممکن است بر عملکرد تأثیر بگذارد)</item>
+        <item>ALL — همه پیام‌ها</item>
+    </string-array>
+    <string-array name="theme_mode_entries">
+        <item>پیروی از سیستم</item>
+        <item>روشن</item>
+        <item>تاریک</item>
+    </string-array>
+</resources>

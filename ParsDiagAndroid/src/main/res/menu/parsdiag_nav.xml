@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_dashboard"
+        android:icon="@drawable/ic_speed_dark"
+        android:title="وضعیت خودرو" />
+    <item
+        android:id="@+id/nav_codes"
+        android:icon="@drawable/ic_code_gray"
+        android:title="کدهای خطا" />
+</menu>

@@ -1,0 +1,260 @@
+/* ParsDiag for Windows — dashboard components */
+
+.page { animation: riseIn .25s ease; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.card-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.card-title .ic { color: var(--cyan-dark); }
+
+/* ---------- Status hero ---------- */
+
+.status-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 18px;
+  padding: 20px 22px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(14, 165, 198, .10), transparent 46%),
+    #fff;
+  border: 1px solid var(--stroke);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+.status-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.status-verdict { display: flex; align-items: center; gap: 12px; }
+.verdict-dot { width: 13px; height: 13px; border-radius: 50%; flex: none; }
+.verdict-dot.green { background: #22C55E; box-shadow: 0 0 0 4px rgba(34, 197, 94, .18); }
+.verdict-dot.amber { background: #F59E0B; box-shadow: 0 0 0 4px rgba(245, 158, 11, .2); }
+.verdict-dot.red { background: #EF4444; box-shadow: 0 0 0 4px rgba(239, 68, 68, .18); }
+.status-title { font-size: 16.5px; font-weight: 800; line-height: 1.5; }
+.status-sub { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 2px; font-size: 12px; color: var(--muted); }
+.status-sub .ic { color: var(--cyan-dark); }
+.status-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.kv {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: #F1F6FA;
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.kv strong { font-size: 12px; font-weight: 700; color: #1E293B; }
+.status-side { display: flex; align-items: stretch; gap: 12px; }
+.mil-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  min-width: 172px;
+}
+.mil-box.mil-off { background: #F0FDF4; border-color: #BBF7D0; color: #166534; }
+.mil-box.mil-on { background: #FFF1F1; border-color: #FECACA; color: #991B1B; }
+.mil-lamp { width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 255, 255, .75); display: flex; align-items: center; justify-content: center; flex: none; }
+.mil-box strong { display: block; font-size: 12.5px; font-weight: 700; line-height: 1.5; }
+.mil-box span { display: block; font-size: 11px; opacity: .85; }
+.code-mini { display: flex; gap: 6px; }
+.code-mini > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 62px;
+  padding: 7px 9px;
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  background: #F8FAFC;
+}
+.code-mini span { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.code-mini b { font-size: 19px; font-weight: 800; line-height: 1.3; }
+.tone-red { color: var(--red); }
+.tone-amber { color: var(--amber); }
+.tone-violet { color: var(--violet); }
+.tone-green { color: var(--green); }
+
+/* ---------- Gauges ---------- */
+
+.gauge-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+.gauge-card {
+  --g-color: #0EA5C6;
+  position: relative;
+  overflow: hidden;
+  padding: 15px 16px 10px;
+  background: #fff;
+  border: 1px solid var(--stroke);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.gauge-card::before { content: ''; position: absolute; inset-inline: 22px; top: 0; height: 3px; border-radius: 0 0 4px 4px; background: var(--g-color); opacity: .85; }
+.gauge-card.g-rpm { --g-color: #0EA5C6; }
+.gauge-card.g-speed { --g-color: #2563EB; }
+.gauge-card.g-temp { --g-color: #D97706; }
+.gauge-card.g-volt { --g-color: #16A34A; }
+.gauge-head { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.gauge-ic {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  color: var(--g-color);
+  background: color-mix(in srgb, var(--g-color) 12%, #fff);
+}
+.gauge-svg { display: block; width: 100%; max-width: 214px; height: auto; margin: 4px auto 0; }
+.gauge-track { fill: none; stroke: #E8EEF5; stroke-width: 11; stroke-linecap: round; }
+.gauge-fill {
+  fill: none;
+  stroke: var(--g-color);
+  stroke-width: 11;
+  stroke-linecap: round;
+  /* No dashoffset transition or SVG drop-shadow filter here: with live 3 Hz
+     updates a transition keeps the SVG repainting every frame and made the
+     Electron renderer/GPU burn ~55% CPU just animating gauges. */
+}
+.gauge-value { fill: var(--ink); font-family: 'Vazirmatn', sans-serif; font-size: 30px; font-weight: 800; }
+.gauge-unit { fill: var(--muted); font-family: 'Vazirmatn', sans-serif; font-size: 12px; font-weight: 500; }
+.gauge-foot { display: flex; justify-content: space-between; padding: 0 20px; margin-top: -12px; font-size: 11px; color: var(--muted-2); }
+
+/* ---------- Live chart ---------- */
+
+.chart-card { margin-bottom: 18px; padding: 17px 20px 13px; }
+.chart-current { margin-inline-start: 4px; font-size: 12.5px; font-weight: 500; color: var(--cyan-dark); }
+.chart-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.chips { display: flex; flex-wrap: wrap; gap: 3px; padding: 4px; border-radius: 11px; background: #F1F5F9; }
+.chip-btn {
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background .15s, color .15s;
+}
+.chip-btn:hover { color: var(--ink); }
+.chip-btn.active { background: #fff; color: var(--navy); font-weight: 700; box-shadow: 0 2px 6px rgba(15, 23, 42, .12); }
+.seg { display: flex; gap: 2px; padding: 4px; border-radius: 11px; background: #F1F5F9; }
+.seg button {
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.seg button.active { background: var(--navy); color: #fff; font-weight: 700; }
+.chart-body {
+  padding: 8px 10px 2px;
+  border: 1px solid #E8F0F6;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #FBFDFF, #F6FAFD);
+}
+.chart-svg { display: block; width: 100%; height: auto; }
+.chart-grid { stroke: #E2E8F0; stroke-width: 1; stroke-dasharray: 3 4; }
+.chart-vgrid { stroke: #EDF2F7; stroke-width: 1; }
+.chart-axis-line { stroke: #CBD5E1; stroke-width: 1.2; }
+.chart-axis { fill: #64748B; font-family: 'Vazirmatn', sans-serif; font-size: 11.5px; font-weight: 500; }
+.chart-line { fill: none; stroke: #0EA5C6; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.chart-dot { fill: #fff; stroke: #0EA5C6; stroke-width: 2.6; }
+.chart-dot-halo { fill: rgba(14, 165, 198, .18); }
+.chart-empty { fill: #94A3B8; font-family: 'Vazirmatn', sans-serif; font-size: 13px; }
+.chart-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 7px; padding: 0 4px; font-size: 12px; color: var(--muted); }
+.chart-live { display: inline-flex; align-items: center; gap: 7px; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 3px rgba(34, 197, 94, .18); }
+
+/* ---------- Trip computer ---------- */
+
+.trip-card { margin-bottom: 18px; padding: 15px 20px 17px; }
+.trip-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.trip-tile { padding: 10px 12px; border: 1px solid #E8EEF5; border-radius: 14px; background: #F8FAFC; }
+.trip-tile .t-label { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--muted); }
+.trip-tile .t-label .ic { color: var(--cyan-dark); }
+.trip-tile b { display: block; margin-top: 2px; font-size: 19px; font-weight: 800; color: var(--navy); line-height: 1.45; }
+.trip-tile b small { font-size: 11px; font-weight: 500; color: var(--muted-2); }
+
+/* ---------- Categories & PID rows ---------- */
+
+.section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 22px 4px 12px; }
+.section-title h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.section-title .sub { font-size: 12.5px; color: var(--muted); }
+.cat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.cat-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.cat-card { overflow: hidden; }
+.cat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid #EEF2F7;
+  background: linear-gradient(180deg, #FBFDFF, #fff);
+}
+.cat-head h3 { margin: 0; flex: 1; font-size: 14.5px; font-weight: 700; }
+.cat-ic { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex: none; }
+.cat-ic.cat-engine { background: var(--cyan-soft); color: var(--cyan-dark); }
+.cat-ic.cat-air { background: var(--blue-soft); color: var(--blue); }
+.cat-ic.cat-emission { background: var(--green-soft); color: var(--green); }
+.cat-ic.cat-fuel { background: var(--amber-soft); color: #B45309; }
+.cat-ic.cat-electrical { background: var(--violet-soft); color: var(--violet); }
+.cat-ic.cat-trip { background: #FCE7F3; color: #DB2777; }
+.cat-count { padding: 2px 9px; border-radius: 999px; background: #F1F5F9; color: var(--muted); font-size: 11.5px; font-weight: 700; }
+.pid-rows { padding: 3px 16px 7px; }
+.pid-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed #EDF1F6; }
+.pid-row:last-child { border-bottom: 0; }
+.pid-name { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #334155; }
+.pid-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); flex: none; }
+.pid-dot.d-engine { background: #0EA5C6; }
+.pid-dot.d-air { background: #3B82F6; }
+.pid-dot.d-emission { background: #22C55E; }
+.pid-dot.d-fuel { background: #F59E0B; }
+.pid-dot.d-electrical { background: #8B5CF6; }
+.pid-dot.d-trip { background: #EC4899; }
+.pid-spark { flex: none; width: 84px; height: 28px; }
+.spark { display: block; width: 84px; height: 28px; overflow: visible; }
+.spark-line { fill: none; stroke: #0EA5C6; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.spark-empty { stroke: #E2E8F0; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.pid-val { flex: none; width: 116px; display: flex; align-items: baseline; justify-content: flex-start; gap: 5px; white-space: nowrap; }
+.pid-val b { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.5; direction: ltr; unicode-bidi: isolate; }
+.frame-tile b { direction: ltr; unicode-bidi: isolate; }
+.pid-val .unit { font-size: 11px; font-weight: 500; color: var(--muted); }
+
+/* ---------- Readiness ---------- */
+
+.readiness-card { margin-top: 16px; padding: 15px 20px 17px; }
+.ready-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 8px; }
+.ready-cols h4 { margin: 0 0 8px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.ready-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mon-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+.mon-chip.ready { background: var(--green-soft); color: #166534; }
+.mon-chip.notready { background: var(--amber-soft); color: #92400E; }
+.mon-chip.none { background: #F1F5F9; color: var(--muted); }
+
+@media (max-width: 1120px) {
+  .status-card { grid-template-columns: 1fr; }
+  .status-side { flex-wrap: wrap; }
+  .gauge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cat-grid { grid-template-columns: 1fr; }
+  .trip-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

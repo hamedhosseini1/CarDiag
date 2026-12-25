@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="configure">پیکربندی</string>
+    <string name="perform_action">انجام عمل</string>
+    <string name="identify_plugins">شناسایی افزونه‌ها</string>
+    <string name="release_history">تاریخچه نسخه‌ها…</string>
+    <string name="donation">حمایت از پروژه…</string>
+</resources>

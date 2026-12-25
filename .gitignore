@@ -1,0 +1,17 @@
+**/bin
+**/build
+**/gen
+**/doc
+**/javadoc
+**/.idea
+**/.gradle
+**/.vscode
+**/*.iml
+**/node_modules
+**/dist
+.DS_Store
+*~
+local.properties
+
+# خروجی‌های آمادهٔ تحویل (APK/DMG/ZIP/IPA) طبق درخواست کاربر در مخزن کامیت می‌شوند؛
+# فقط zip بزرگ ویندوز با Git LFS مدیریت می‌شود.

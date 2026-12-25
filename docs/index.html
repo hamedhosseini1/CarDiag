@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ParsDiag — تشخیص هوشمند خودرو با دانگل ELM327</title>
+  <meta name="description" content="ParsDiag؛ برنامهٔ کاملاً فارسی و آفلاین عیب‌یابی خودرو با دانگل‌های استاندارد ELM327 برای اندروید، آیفون، مک و ویندوز — داشبورد زنده، کدهای خطا با توضیح فارسی، Freeze Frame و وب‌اپ." />
+  <meta name="theme-color" content="#071E30" />
+  <link rel="canonical" href="https://hamedhosseini1.github.io/ParsDiag/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:title" content="ParsDiag — تشخیص هوشمند خودرو با دانگل ELM327" />
+  <meta property="og:description" content="برنامهٔ کاملاً فارسی و آفلاین عیب‌یابی خودرو برای اندروید، آیفون، مک و ویندوز + وب‌اپ. بدون ارسال داده به اینترنت." />
+  <meta property="og:url" content="https://hamedhosseini1.github.io/ParsDiag/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preload" href="assets/fonts/vazirmatn_regular.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="assets/fonts/vazirmatn_bold.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-bar"></span></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="ParsDiag — صفحهٔ اصلی">
+        <img src="assets/icon-192.png" alt="" width="40" height="40" />
+        <span class="brand-text">
+          <strong>ParsDiag</strong>
+          <small>تشخیص هوشمند OBD-II</small>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="ناوبری اصلی">
+        <a href="#features">امکانات</a>
+        <a href="#webapp">وب‌اپ</a>
+        <a href="#downloads">دانلود</a>
+        <a href="#screens">تصاویر</a>
+        <a href="#faq">پرسش‌ها</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm header-github" href="https://github.com/hamedhosseini1/ParsDiag" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="./app/">اجرای وب‌اپ</a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="ناوبری موبایل">
+      <a href="#features">امکانات</a>
+      <a href="#webapp">وب‌اپ</a>
+      <a href="#downloads">دانلود</a>
+      <a href="#screens">تصاویر</a>
+      <a href="#faq">پرسش‌ها</a>
+      <a href="https://github.com/hamedhosseini1/ParsDiag" target="_blank" rel="noopener">مخزن GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-mesh" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-a" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-b" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="kicker hero-in" style="--d:.02s"><span class="pulse-dot"></span>نرم‌افزار آزاد OBD-II · سازگار با ELM327</span>
+          <h1 class="hero-in" style="--d:.1s">عیب‌یابی خودرو،<br /><span class="grad">کاملاً فارسی و آفلاین</span></h1>
+          <p class="lead hero-in" style="--d:.18s">
+            <strong>ParsDiag</strong> با دانگل‌های استاندارد <b>ELM327</b> کار می‌کند؛ داشبورد زنده، کدهای خطا با توضیح فارسی،
+            Freeze Frame و لاگ تشخیصی را روی اندروید، آیفون، مک، ویندوز و همین‌جا در مرورگر در اختیارتان می‌گذارد.
+          </p>
+
+          <div class="hero-cta hero-in" style="--d:.26s">
+            <a class="btn btn-primary btn-lg" href="./app/">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10.2 8.6 4.8 3.4-4.8 3.4V8.6Z" fill="currentColor" stroke="none"/></svg>
+              امتحان وب‌اپ
+            </a>
+            <a class="btn btn-outline-light btn-lg" href="#downloads">
+              <svg class="ico-down" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 20h14"/></svg>
+              دانلود برنامه‌ها
+            </a>
+          </div>
+
+          <ul class="hero-points hero-in" style="--d:.34s">
+            <li><span class="tick" aria-hidden="true">✓</span>بدون ارسال داده به اینترنت</li>
+            <li><span class="tick" aria-hidden="true">✓</span>۳٬۵۸۴ کد خطا با توضیح فارسی</li>
+            <li><span class="tick" aria-hidden="true">✓</span>حالت نمایشی بدون دانگل</li>
+          </ul>
+        </div>
+
+        <!-- Live simulated instrument panel -->
+        <div class="hero-stage hero-in" style="--d:.2s" role="img" aria-label="نمایش زندهٔ داشبورد ParsDiag: گیج دور موتور، نمودار زنده و پارامترهای خودرو">
+          <div class="stage-halo" aria-hidden="true"></div>
+          <div class="stage-frame" aria-hidden="true"></div>
+
+          <div class="dash" aria-hidden="true">
+            <div class="dash-head">
+              <div class="dash-id">
+                <span class="status-dot"></span>
+                <span>داشبورد زنده</span>
+                <span class="dash-slash">/</span>
+                <span class="mono">ELM327</span>
+              </div>
+              <span class="dash-chip">شبیه‌ساز متصل</span>
+            </div>
+
+            <div class="dash-body">
+              <div class="gauge">
+                <svg viewBox="0 0 200 200">
+                  <defs>
+                    <linearGradient id="arcGrad" x1="0" y1="1" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#0EA5C6" />
+                      <stop offset="62%" stop-color="#22D3EE" />
+                      <stop offset="100%" stop-color="#F59E0B" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="gauge-dots" cx="100" cy="100" r="92" />
+                  <circle class="gauge-track" cx="100" cy="100" r="78" pathLength="100" transform="rotate(135 100 100)" />
+                  <circle class="gauge-arc" id="rpm-arc" cx="100" cy="100" r="78" pathLength="100" transform="rotate(135 100 100)" stroke="url(#arcGrad)" stroke-dasharray="13.5 100" />
+                  <circle class="gauge-tip" id="rpm-tip" cx="22.2" cy="95.1" r="4.5" />
+                </svg>
+                <div class="gauge-center">
+                  <span class="gauge-num" id="rpm-val">۱٬۴۲۰</span>
+                  <span class="gauge-label">دور موتور · RPM</span>
+                </div>
+              </div>
+
+              <div class="dash-side">
+                <div class="spark">
+                  <div class="spark-head">
+                    <span>نمودار زنده</span>
+                    <span class="mono">RPM</span>
+                  </div>
+                  <svg viewBox="0 0 320 110" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#22D3EE" stop-opacity=".30" />
+                        <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path class="spark-area" id="spark-area" d="M0 76 L0 110 L320 110 L320 76 L293.3 72 L266.7 78 L240 68 L213.3 80 L186.7 70 L160 74 L133.3 62 L106.7 72 L80 66 L53.3 70 L26.7 60 L0 76 Z" />
+                    <path class="spark-line" id="spark-line" d="M0 76 L26.7 60 L53.3 70 L80 66 L106.7 72 L133.3 62 L160 74 L186.7 70 L213.3 80 L240 68 L266.7 78 L293.3 72 L320 76" />
+                  </svg>
+                </div>
+
+                <div class="minis">
+                  <div class="mini">
+                    <span>سرعت</span>
+                    <strong><b id="speed-val">۶۸</b><small>km/h</small></strong>
+                    <i class="mini-bar"><em id="speed-bar" style="inline-size:46%"></em></i>
+                  </div>
+                  <div class="mini">
+                    <span>دمای آب</span>
+                    <strong><b id="temp-val">۸۹</b><small>°C</small></strong>
+                    <i class="mini-bar"><em id="temp-bar" style="inline-size:74%"></em></i>
+                  </div>
+                  <div class="mini">
+                    <span>ولتاژ باتری</span>
+                    <strong><b id="volt-val">۱۴٫۱</b><small>V</small></strong>
+                    <i class="mini-bar"><em id="volt-bar" style="inline-size:88%"></em></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-foot">
+              <span class="dash-foot-item"><i class="led led-ok"></i>پروتکل ISO 15765-4</span>
+              <span class="dash-foot-item">۳٬۵۸۴ کد خطا</span>
+              <span class="dash-foot-item">بدون اینترنت</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DTC ticker -->
+      <div class="ticker" aria-label="نمونه‌ای از کدهای خطای پشتیبانی‌شده با توضیح فارسی">
+        <div class="ticker-track" dir="ltr">
+          <div class="ticker-group" dir="rtl">
+            <span class="ticker-item"><b class="mono">P0300</b><i>—</i><span>احتراق تصادفی چند سیلندر تشخیص داده شد</span></span>
+            <span class="ticker-item"><b class="mono">P0420</b><i>—</i><span>بازده سیستم کاتالیست زیر آستانه</span></span>
+            <span class="ticker-item"><b class="mono">P0171</b><i>—</i><span>مخلوط سوخت خیلی رقیق در بانک ۱</span></span>
+            <span class="ticker-item"><b class="mono">P0128</b><i>—</i><span>دمای خنک‌کننده زیر دمای ترموستات</span></span>
+            <span class="ticker-item"><b class="mono">P0442</b><i>—</i><span>نشت کوچک در سیستم تبخیر سوخت</span></span>
+            <span class="ticker-item"><b class="mono">P0505</b><i>—</i><span>مشکل سیستم کنترل هوای دور آرام</span></span>
+            <span class="ticker-item"><b class="mono">C0035</b><i>—</i><span>مدار سنسور سرعت چرخ جلو سمت راست</span></span>
+            <span class="ticker-item"><b class="mono">U0100</b><i>—</i><span>قطع ارتباط با واحد کنترل موتور</span></span>
+          </div>
+          <div class="ticker-group" dir="rtl" aria-hidden="true">
+            <span class="ticker-item"><b class="mono">P0300</b><i>—</i><span>احتراق تصادفی چند سیلندر تشخیص داده شد</span></span>
+            <span class="ticker-item"><b class="mono">P0420</b><i>—</i><span>بازده سیستم کاتالیست زیر آستانه</span></span>
+            <span class="ticker-item"><b class="mono">P0171</b><i>—</i><span>مخلوط سوخت خیلی رقیق در بانک ۱</span></span>
+            <span class="ticker-item"><b class="mono">P0128</b><i>—</i><span>دمای خنک‌کننده زیر دمای ترموستات</span></span>
+            <span class="ticker-item"><b class="mono">P0442</b><i>—</i><span>نشت کوچک در سیستم تبخیر سوخت</span></span>
+            <span class="ticker-item"><b class="mono">P0505</b><i>—</i><span>مشکل سیستم کنترل هوای دور آرام</span></span>
+            <span class="ticker-item"><b class="mono">C0035</b><i>—</i><span>مدار سنسور سرعت چرخ جلو سمت راست</span></span>
+            <span class="ticker-item"><b class="mono">U0100</b><i>—</i><span>قطع ارتباط با واحد کنترل موتور</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats" aria-label="آمار و ویژگی‌های ParsDiag">
+      <div class="container stats-grid">
+        <div class="stat reveal">
+          <strong><span data-count="4">۴</span><i>+</i></strong>
+          <span class="stat-title">پلتفرم و وب‌اپ</span>
+          <span class="stat-sub">اندروید، iOS، مک، ویندوز و مرورگر</span>
+        </div>
+        <div class="stat reveal" style="--d:.06s">
+          <strong data-count="3584">۳٬۵۸۴</strong>
+          <span class="stat-title">کد خطا با توضیح فارسی</span>
+          <span class="stat-sub">ذخیره‌شده، در انتظار و دائمی</span>
+        </div>
+        <div class="stat reveal" style="--d:.12s">
+          <strong><span>۰</span><i class="stat-unit">بایت</i></strong>
+          <span class="stat-title">ارسال داده به اینترنت</span>
+          <span class="stat-sub">همهٔ داده‌ها روی دستگاه شما می‌ماند</span>
+        </div>
+        <div class="stat reveal" style="--d:.18s">
+          <strong class="stat-latin" dir="ltr">ELM327</strong>
+          <span class="stat-title">سازگار با دانگل‌های استاندارد</span>
+          <span class="stat-sub">نسخه‌های ۱٫۵ و ۲٫۱</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker dark"><b>۰۱</b> امکانات</span>
+          <h2>هرچه برای عیب‌یابی خودرو لازم دارید</h2>
+          <p>یک رابط یکپارچه و فارسی؛ از اتصال به ECU تا خواندن و پاک‌کردن کدها و بررسی وضعیت آلایندگی.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature reveal">
+            <div class="feature-top">
+              <span class="feature-num">۰۱</span>
+              <span class="feature-ico">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/><circle cx="12" cy="18" r="1.5" fill="currentColor" stroke="none"/><path d="M12 6v1.5M5.6 8.6l1.1 1.1M18.4 8.6l-1.1 1.1"/></svg>
+              </span>
+            </div>
+            <h3>داشبورد زنده</h3>
+            <p>گیج‌های گرافیکی دور موتور، سرعت، دمای آب و ولتاژ باتری، همراه نمودار زندهٔ پارامترها و کامپیوتر سفر.</p>
+          </article>
+
+          <article class="feature reveal" style="--d:.05s">
+            <div class="feature-top">
+              <span class="feature-num">۰۲</span>
+              <span class="feature-ico">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 19.5h18L12 3Z"/><path d="M12 9v4"/><circle cx="12" cy="16.2" r="1" fill="currentColor" stroke="none"/></svg>
+              </span>
+            </div>
+            <h3>کدهای خطا با توضیح فارسی</h3>
+            <p>خواندن کدهای ذخیره‌شده، در انتظار و دائمی با توضیح از بانک ۳٬۵۸۴ کدی، به‌همراه Freeze Frame و آمادگی مانیتورها.</p>
+          </article>
+
+          <article class="feature reveal" style="--d:.1s">
+            <div class="feature-top">
+              <span class="feature-num">۰۳</span>
+              <span class="feature-ico">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+            </div>
+            <h3>پاک‌کردن امن کدها</h3>
+            <p>پاک‌کردن کدهای خطا فقط با تأیید شما و خواندن مجدد خودکار؛ کدهای دائمی هم پس از پاک‌سازی نمایش داده می‌شوند.</p>
+          </article>
+
+          <article class="feature reveal" style="--d:.15s">
+            <div class="feature-top">
+              <span class="feature-num">۰۴</span>
+              <span class="feature-ico">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3M17 8V3"/><rect x="5" y="8" width="14" height="6" rx="3"/><path d="M12 14v7"/></svg>
+              </span>
+            </div>
+            <h3>اتصال انعطاف‌پذیر</h3>
+            <p>بلوتوث کلاسیک (SPP)، بلوتوث کم‌مصرف (BLE)، دانگل WiFi و USB/سریال — بسته به پلتفرم و نوع دانگل شما.</p>
+          </article>
+
+          <article class="feature reveal" style="--d:.2s">
+            <div class="feature-top">
+              <span class="feature-num">۰۵</span>
+              <span class="feature-ico">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10.2 8.6 4.8 3.4-4.8 3.4V8.6Z"/></svg>
+              </span>
+            </div>
+            <h3>حالت نمایشی</h3>
+            <p>بدون دانگل و خودرو همهٔ بخش‌های برنامه را با یک خودروی شبیه‌سازی‌شده امتحان کنید؛ عالی برای آشنایی و تست.</p>
+          </article>
+
+          <article class="feature reveal" style="--d:.25s">
+            <div class="feature-top">
+              <span class="feature-num">۰۶</span>
+              <span class="feature-ico">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg>
+              </span>
+            </div>
+            <h3>لاگ تشخیصی و حریم خصوصی</h3>
+            <p>نمایش کامل فرمان‌ها و پاسخ‌های رد و بدل‌شده با دانگل برای عیب‌یابی؛ بدون هیچ درخواست شبکه‌ای به اینترنت یا تلمتری.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WEB APP ============ -->
+    <section class="webapp" id="webapp">
+      <div class="webapp-mesh" aria-hidden="true"></div>
+      <div class="container webapp-grid">
+        <div class="webapp-copy reveal">
+          <span class="kicker on-dark"><b>۰۲</b> نسخهٔ مرورگری</span>
+          <h2>همین حالا،<br />بدون نصب، در مرورگر امتحان کنید</h2>
+          <p class="webapp-lead">
+            وب‌اپ ParsDiag همان رابط فارسی را در مرورگر اجرا می‌کند؛ نه ثبت‌نام می‌خواهد، نه نصب. کافی است روی دکمه بزنید و حالت نمایشی را انتخاب کنید.
+          </p>
+          <ul class="web-list">
+            <li><b>حالت نمایشی کامل</b><span>داشبورد زنده، کدهای خطا، Freeze Frame، لاگ تشخیصی و تنظیمات — بدون دانگل.</span></li>
+            <li><b>Web Bluetooth و Web Serial</b><span>اتصال به دانگل BLE و پورت USB/سریال در Chrome و Edge دسکتاپ.</span></li>
+            <li><b>WiFi در نسخه‌های نصب‌شده</b><span>مرورگرها اجازهٔ اتصال مستقیم TCP نمی‌دهند؛ برای دانگل WiFi از نسخهٔ نصب‌شده استفاده کنید.</span></li>
+          </ul>
+          <div class="webapp-actions">
+            <a class="btn btn-primary btn-lg" href="./app/">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10.2 8.6 4.8 3.4-4.8 3.4V8.6Z" fill="currentColor" stroke="none"/></svg>
+              باز کردن وب‌اپ
+            </a>
+            <span class="webapp-note">بدون ثبت‌نام · تنظیمات فقط در مرورگر شما ذخیره می‌شود</span>
+          </div>
+        </div>
+
+        <div class="webapp-visual reveal" style="--d:.1s">
+          <div class="browser">
+            <div class="browser-bar">
+              <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="browser-url"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>ParsDiag — وب‌اپ</span>
+              <span class="browser-tag">بدون نصب</span>
+            </div>
+            <div class="browser-screen">
+              <span class="scanline" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="browser-caption">
+            <span class="live-dot"></span>
+            <span>همان رابط فارسی، همین حالا در مرورگر</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DOWNLOADS ============ -->
+    <section class="section section-soft" id="downloads">
+      <div class="container">
+        <div class="section-head split reveal">
+          <div>
+            <span class="kicker dark"><b>۰۳</b> دانلود</span>
+            <h2>برنامه را برای دستگاه خودتان بگیرید</h2>
+            <p>فایل‌های نصب در GitHub Releases قرار دارند. لینک‌های زیر همیشه به آخرین نسخه اشاره می‌کنند.</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="https://github.com/hamedhosseini1/ParsDiag/releases/latest" target="_blank" rel="noopener">همهٔ نسخه‌ها در GitHub</a>
+        </div>
+
+        <div class="download-grid">
+          <article class="dl-card reveal">
+            <div class="dl-top">
+              <div class="dl-os os-android" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9.5a5 5 0 0 1 10 0v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-7Z"/><path d="m8 5-1-2M16 5l1-2"/><circle cx="10" cy="10" r=".8" fill="currentColor" stroke="none"/><circle cx="14" cy="10" r=".8" fill="currentColor" stroke="none"/></svg>
+              </div>
+              <div class="dl-info">
+                <h3>Android</h3>
+                <span>نسخهٔ ۳٫۰٫۶ · اندروید ۶٫۰+</span>
+              </div>
+              <span class="dl-format">APK</span>
+            </div>
+            <p class="dl-desc">نصب مستقیم روی گوشی‌های اندروید؛ بستهٔ <code dir="ltr">com.parsdiag.obd</code> و قابل نصب در کنار نسخه‌های دیگر.</p>
+            <div class="dl-specs">
+              <span>۹٫۲ مگابایت</span>
+              <span>بلوتوث کلاسیک، BLE و WiFi</span>
+            </div>
+            <div class="dl-cta">
+              <a class="btn btn-primary btn-block" href="https://github.com/hamedhosseini1/ParsDiag/releases/latest/download/ParsDiag-debug.apk" target="_blank" rel="noopener">
+                <svg class="ico-down" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 20h14"/></svg>
+                دانلود APK اندروید
+              </a>
+            </div>
+            <p class="dl-note">پس از دانلود، اگر پرسیده شد اجازهٔ نصب از منبع ناشناخته را فعال کنید.</p>
+          </article>
+
+          <article class="dl-card reveal" style="--d:.06s">
+            <div class="dl-top">
+              <div class="dl-os os-ios" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.8 12.7c0-2 1.6-3 1.7-3.1-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.7-2.8-.7-1.4 0-2.8.9-3.5 2.2-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2.1 2.6 2 1-.1 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.6 1.1 0 1.9-1 2.6-2 .8-1.2 1.1-2.3 1.2-2.4-.1 0-2-.7-2-3.6Z"/><path d="M13.7 6.3c.6-.7 1-1.7.9-2.8-.9 0-1.9.6-2.5 1.3-.6.6-1 1.7-.9 2.7 1 .1 2-.5 2.5-1.2Z"/></svg>
+              </div>
+              <div class="dl-info">
+                <h3>iPhone / iOS</h3>
+                <span>نسخهٔ ۱٫۰٫۰ · iOS 16+</span>
+              </div>
+              <span class="dl-format subtle">IPA</span>
+            </div>
+            <p class="dl-desc">نسخهٔ iOS برای آیفون با پشتیبانی از دانگل BLE، دانگل WiFi و حالت نمایشی.</p>
+            <div class="dl-specs">
+              <span>۰٫۹ مگابایت</span>
+              <span>بدون امضا</span>
+            </div>
+            <div class="dl-cta">
+              <a class="btn btn-outline btn-block" href="https://github.com/hamedhosseini1/ParsDiag/releases/latest/download/ParsDiag-ios-1.0.0-unsigned.ipa" target="_blank" rel="noopener">
+                <svg class="ico-down" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 20h14"/></svg>
+                دانلود IPA
+              </a>
+            </div>
+            <p class="dl-note warn"><strong>این IPA بدون امضا است</strong> و مستقیم نصب نمی‌شود؛ برای نصب باید با Apple ID خودتان (Sideloadly، AltStore یا Xcode) امضا شود. بلوتوث کلاسیک SPP در iOS در دسترس نیست؛ از دانگل BLE یا WiFi استفاده کنید.</p>
+          </article>
+
+          <article class="dl-card reveal" style="--d:.1s">
+            <div class="dl-top">
+              <div class="dl-os os-mac" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16v4"/></svg>
+              </div>
+              <div class="dl-info">
+                <h3>macOS</h3>
+                <span>نسخهٔ ۱٫۰٫۰ · macOS ۱۳+</span>
+              </div>
+              <span class="dl-format">DMG / ZIP</span>
+            </div>
+            <p class="dl-desc">برنامهٔ SwiftUI برای مک با پشتیبانی از بلوتوث کلاسیک، BLE، دانگل WiFi و پورت سریال.</p>
+            <div class="dl-specs">
+              <span>DMG: ۲٫۲ مگابایت</span>
+              <span>ZIP: ۱٫۷ مگابایت</span>
+            </div>
+            <div class="dl-cta">
+              <a class="btn btn-primary btn-grow" href="https://github.com/hamedhosseini1/ParsDiag/releases/latest/download/ParsDiag-mac-1.0.0.dmg" target="_blank" rel="noopener">
+                <svg class="ico-down" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 20h14"/></svg>
+                دانلود DMG
+              </a>
+              <a class="btn btn-outline" href="https://github.com/hamedhosseini1/ParsDiag/releases/latest/download/ParsDiag-mac-1.0.0.zip" target="_blank" rel="noopener">ZIP</a>
+            </div>
+            <p class="dl-note">DMG را باز کنید و ParsDiag را به Applications بکشید. اگر Gatekeeper هشدار داد، روی برنامه راست‌کلیک → Open بزنید.</p>
+          </article>
+
+          <article class="dl-card reveal" style="--d:.16s">
+            <div class="dl-top">
+              <div class="dl-os os-win" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5 11 4v7H4V5.5ZM13 3.7 20 2.7V11h-7V3.7ZM4 13h7v7L4 18.5V13ZM13 13h7v8.3L13 20.3V13Z"/></svg>
+              </div>
+              <div class="dl-info">
+                <h3>Windows</h3>
+                <span>نسخهٔ ۱٫۰٫۰ · Windows 10/11 x64</span>
+              </div>
+              <span class="dl-format">ZIP</span>
+            </div>
+            <p class="dl-desc">برنامهٔ Electron برای ویندوز با پشتیبانی از پورت COM بلوتوث کلاسیک، BLE، دانگل WiFi و حالت نمایشی.</p>
+            <div class="dl-specs">
+              <span>۱۱۵٫۵ مگابایت</span>
+              <span>پرتابل، بدون نصب</span>
+            </div>
+            <div class="dl-cta">
+              <a class="btn btn-primary btn-block" href="https://github.com/hamedhosseini1/ParsDiag/releases/latest/download/ParsDiag-win-x64-1.0.0.zip" target="_blank" rel="noopener">
+                <svg class="ico-down" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 20h14"/></svg>
+                دانلود ZIP ویندوز
+              </a>
+            </div>
+            <p class="dl-note">فایل ZIP را کامل Extract کنید و <code dir="ltr">ParsDiag.exe</code> را اجرا کنید. اگر SmartScreen پیام داد: More info → Run anyway.</p>
+          </article>
+        </div>
+
+        <div class="dl-help reveal">
+          <div>
+            <strong>راهنمای کامل نصب، اتصال دانگل و نکات امضا</strong>
+            <span>در فایل INSTALL.md همهٔ مراحل برای هر چهار پلتفرم آمده است.</span>
+          </div>
+          <div class="dl-help-links">
+            <a class="btn btn-outline btn-sm" href="https://github.com/hamedhosseini1/ParsDiag/blob/main/INSTALL.md" target="_blank" rel="noopener">راهنمای نصب</a>
+            <a class="btn btn-outline btn-sm" href="https://github.com/hamedhosseini1/ParsDiag/releases/latest" target="_blank" rel="noopener">صفحهٔ Releases</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCREENSHOTS ============ -->
+    <section class="section" id="screens">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="kicker dark"><b>۰۴</b> نگاهی به برنامه</span>
+          <h2>رابط فارسی، از داشبورد تا کدهای خطا</h2>
+          <p>طراحی راست‌به‌چپ با فونت وزیرمتن و پالت سرمه‌ای و فیروزه‌ای — یکسان روی مک، ویندوز، اندروید و iOS.</p>
+        </div>
+
+        <div class="shots-grid">
+          <figure class="shot reveal">
+            <div class="shot-frame">
+              <div class="frame-bar">
+                <span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="frame-title">کدهای خطا — ParsDiag</span>
+              </div>
+              <div class="shot-img">
+              </div>
+            </div>
+            <figcaption>
+              <strong>کدهای خطا با توضیح فارسی</strong>
+              <span>کدهای ذخیره‌شده، در انتظار و دائمی، Freeze Frame و وضعیت آمادگی مانیتورها.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot shot-phone reveal" style="--d:.1s">
+            <div class="phone-stage">
+              <div class="phone-shell">
+                <span class="phone-notch" aria-hidden="true"></span>
+              </div>
+            </div>
+            <figcaption>
+              <strong>همراه همیشگی روی موبایل</strong>
+              <span>نسخه‌های اندروید و iOS با همان زبان بصری و چیدمان راست‌به‌چپ.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section section-soft" id="faq">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="kicker dark"><b>۰۵</b> پرسش‌های پرتکرار</span>
+          <h2>چند سؤال قبل از شروع</h2>
+        </div>
+
+        <div class="faq reveal">
+          <div class="faq-item open">
+            <button class="faq-q" type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">
+              <span>آیا بدون دانگل هم می‌توانم برنامه را امتحان کنم؟</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+              <div class="faq-a-inner"><p>بله. همهٔ نسخه‌ها و وب‌اپ «حالت نمایشی» دارند؛ با یک خودروی شبیه‌سازی‌شده می‌توانید داشبورد زنده، کدهای خطا، Freeze Frame، لاگ تشخیصی و تنظیمات را ببینید.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+              <span>برنامه چه اطلاعاتی به اینترنت می‌فرستد؟</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+              <div class="faq-a-inner"><p>هیچ. ParsDiag هیچ درخواست شبکه‌ای به اینترنت یا سرور تلمتری ندارد. ارتباط شبکه‌ای فقط برای اتصال به دانگل WiFi محلی است و همهٔ داده‌ها روی دستگاه شما می‌ماند.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+              <span>چه دانگل‌هایی پشتیبانی می‌شوند؟</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+              <div class="faq-a-inner"><p>دانگل‌های استاندارد ELM327 نسخهٔ ۱٫۵ و ۲٫۱. روش اتصال به نوع دانگل و پلتفرم بستگی دارد: بلوتوث کلاسیک (SPP) روی اندروید، مک و ویندوز؛ BLE روی اندروید، iOS، مک، ویندوز و وب‌اپ (Chrome/Edge)؛ و WiFi روی اندروید، مک و ویندوز.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+              <span>چرا فایل IPA آیفون مستقیم نصب نمی‌شود؟</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+              <div class="faq-a-inner"><p>فایل IPA در GitHub Releases بدون امضای اپل است و iOS اجازهٔ نصب برنامه‌های بدون امضا را نمی‌دهد. باید با Apple ID یا تیم توسعه‌دهندهٔ خودتان امضا شود؛ مراحل Sideloadly، AltStore و Xcode در راهنمای INSTALL آمده است.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+              <span>تفاوت وب‌اپ با نسخه‌های نصب‌شده چیست؟</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+              <div class="faq-a-inner"><p>وب‌اپ برای امتحان سریع و استفاده در مرورگر است: حالت نمایشی کامل دارد و در Chrome/Edge از Web Bluetooth (دانگل BLE) و Web Serial (USB/سریال) پشتیبانی می‌کند. اتصال به دانگل WiFi در وب‌اپ ممکن نیست، چون مرورگرها اجازهٔ اتصال مستقیم TCP نمی‌دهند؛ برای WiFi از نسخهٔ نصب‌شده استفاده کنید.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
+              <span>آیا استفاده از ParsDiag رایگان است؟</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6">
+              <div class="faq-a-inner"><p>بله. ParsDiag نرم‌افزار آزاد تحت مجوز GPL-3.0-or-later است؛ استفاده و کپی آن آزاد است و سورس کامل در GitHub قرار دارد.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="./" aria-label="ParsDiag">
+          <img src="assets/icon-192.png" alt="" width="40" height="40" />
+          <span class="brand-text"><strong>ParsDiag</strong><small>تشخیص هوشمند OBD-II</small></span>
+        </a>
+        <p>برنامهٔ کاملاً فارسی و آفلاین تشخیص خودرو با دانگل‌های استاندارد ELM327 برای اندروید، آیفون، مک، ویندوز و مرورگر.</p>
+      </div>
+      <div class="footer-col">
+        <h4>دسترسی سریع</h4>
+        <a href="./app/">وب‌اپ ParsDiag</a>
+        <a href="#downloads">دانلود برنامه‌ها</a>
+        <a href="https://github.com/hamedhosseini1/ParsDiag/releases/latest" target="_blank" rel="noopener">Releases در GitHub</a>
+        <a href="https://github.com/hamedhosseini1/ParsDiag/blob/main/INSTALL.md" target="_blank" rel="noopener">راهنمای نصب</a>
+      </div>
+      <div class="footer-col">
+        <h4>مخزن و مستندات</h4>
+        <a href="https://github.com/hamedhosseini1/ParsDiag" target="_blank" rel="noopener">سورس‌کد در GitHub</a>
+        <a href="https://github.com/hamedhosseini1/ParsDiag/blob/main/README.md" target="_blank" rel="noopener">README پروژه</a>
+        <a href="https://github.com/hamedhosseini1/ParsDiag/blob/main/LICENSE" target="_blank" rel="noopener">مجوز GPL-3.0</a>
+        <a href="#faq">پرسش‌های پرتکرار</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>ParsDiag · نرم‌افزار آزاد تحت GPL-3.0-or-later</span>
+      <span>بدون ارسال داده به اینترنت · ساخته‌شده برای فارسی‌زبان‌ها</span>
+    </div>
+  </footer>
+
+  <script src="landing.js" defer></script>
+</body>
+</html>
