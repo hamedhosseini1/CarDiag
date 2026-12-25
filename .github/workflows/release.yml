@@ -1,0 +1,119 @@
+name: Release ParsDiag v1.0.0
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/release.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '17'
+          distribution: temurin
+      - run: ./gradlew :ParsDiagAndroid:assembleDebug --stacktrace
+      - run: cp ParsDiagAndroid/build/outputs/apk/debug/ParsDiagAndroid-debug.apk ParsDiag-debug.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-android
+          path: ParsDiag-debug.apk
+
+  ios:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash scripts/run_core_tests.sh
+        working-directory: ParsDiagIOS
+      - run: bash scripts/build_ios.sh
+        working-directory: ParsDiagIOS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-ios
+          path: ParsDiagIOS/build/ParsDiag-ios-1.0.0-unsigned.ipa
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v7
+      - run: SKIP_SNAPSHOTS=1 bash ParsDiagMac/scripts/build_app.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-macos
+          path: |
+            ParsDiag-mac-1.0.0.dmg
+            ParsDiag-mac-1.0.0.zip
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: ParsDiagWindows
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
+      - run: node scripts/package.js
+      - shell: pwsh
+        run: Compress-Archive -Path dist/ParsDiag-win32-x64 -DestinationPath ../ParsDiag-win-x64-1.0.0.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-windows
+          path: ParsDiag-win-x64-1.0.0.zip
+          if-no-files-found: error
+
+  release:
+    needs: [android, ios, macos, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          path: assets
+          merge-multiple: true
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -lh assets
+          cat > notes.md <<'EOF'
+          # ParsDiag — انتشار نسخهٔ ۱٫۰٫۰
+
+          برنامهٔ فارسی تشخیص خودرو با دانگل‌های استاندارد **ELM327** برای Android، iPhone، macOS و Windows. همهٔ متن‌ها فارسی و راست‌به‌چپ‌اند و هیچ داده‌ای به اینترنت ارسال نمی‌شود؛ ارتباط شبکه‌ای فقط برای دانگل WiFi محلی است.
+
+          ## فایل‌های این انتشار
+
+          | پلتفرم | فایل | نصب |
+          |---|---|---|
+          | Android 6.0+ | `ParsDiag-debug.apk` | دانلود و باز کردن APK؛ اجازهٔ نصب از منبع ناشناخته را بدهید. بستهٔ `com.parsdiag.obd` |
+          | macOS 13+ | `ParsDiag-mac-1.0.0.dmg` (یا `ParsDiag-mac-1.0.0.zip`) | DMG را باز کنید و `ParsDiag` را به Applications بکشید. در صورت هشدار Gatekeeper: راست‌کلیک → Open |
+          | Windows 10/11 x64 | `ParsDiag-win-x64-1.0.0.zip` | ZIP را کامل Extract کنید و `ParsDiag.exe` را اجرا کنید. اگر SmartScreen پیام داد: More info → Run anyway |
+          | iPhone (iOS 16+) | `ParsDiag-ios-1.0.0-unsigned.ipa` | **بدون امضا**؛ باید با Apple ID/تیم خودتان (Sideloadly، AltStore یا Xcode) امضا و نصب شود |
+
+          ## نکات مهم
+
+          - **iPhone:** فایل IPA بدون امضا مستقیماً نصب نمی‌شود و به امضای Apple ID نیاز دارد. بلوتوث کلاسیک SPP در iOS در دسترس برنامه‌های معمولی نیست؛ برای آیفون از دانگل **BLE**، **WiFi** یا **حالت نمایشی** استفاده کنید.
+          - **macOS:** برنامه با امضای ad-hoc امضا شده است.
+          - **Windows:** بسته امضای دیجیتال ندارد.
+          - **بدون دانگل:** هر چهار نسخه **حالت نمایشی** دارند؛ می‌توانید همهٔ امکانات (داشبورد زنده، کدهای خطا با توضیح فارسی، Freeze Frame، آمادگی مانیتورها، لاگ تشخیصی و تنظیمات) را بدون خودرو امتحان کنید.
+
+          ## راهنمای کامل
+
+          راهنمای گام‌به‌گام نصب و اتصال دانگل: [INSTALL.md](https://github.com/hamedhosseini1/ParsDiag/blob/main/INSTALL.md)
+
+          ## مجوز
+
+          نرم‌افزار آزاد تحت **GPL-3.0-or-later**؛ متن مجوز در [LICENSE](https://github.com/hamedhosseini1/ParsDiag/blob/main/LICENSE) است.
+          EOF
+          gh release create v1.0.0 assets/* --repo "$GITHUB_REPOSITORY" --title "ParsDiag — انتشار نسخهٔ ۱٫۰٫۰" --notes-file notes.md
