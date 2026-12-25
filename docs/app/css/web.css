@@ -155,3 +155,34 @@
   .conn-chip { display: none; }
   .dtc-code { min-width: 70px; font-size: 15px; }
 }
+}
+/* Mobile audit pass: connect, dashboard, codes, diagnostics, settings. */
+@media (max-width: 768px) {
+  body * { box-sizing: border-box; }
+  .brand { flex: 1 1 auto; overflow: hidden; }
+  .brand-title { overflow: hidden; text-overflow: ellipsis; }
+  .page, main { overflow-wrap: break-word; }
+  .page-head, .actions, .btn-row, .head-actions { flex-wrap: wrap; gap: 8px; }
+  .nav-tab { position: relative; }
+  .nav-tab .badge, .nav-tab .tab-badge, .nav-tab .nav-badge { position: absolute; top: 2px; inset-inline-end: calc(50% - 24px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #E5484D; color: #fff; font-size: 10px; line-height: 18px; text-align: center; }
+  table { display: block; max-width: 100%; overflow-x: auto; }
+  pre, .log-body { max-width: 100%; overflow: auto; overflow-wrap: anywhere; }
+  .chart-card, .gauge-card, .card { max-width: 100%; overflow: hidden; }
+  .chart-card canvas, .gauge-card canvas { width: 100% !important; height: auto !important; }
+  .pid-row { flex-wrap: wrap; gap: 6px 10px; }
+  .pid-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .dtc-code { flex: none; }
+  .dtc-desc { min-width: 0; overflow-wrap: break-word; }
+  .frame-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .code-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sum-tile { min-width: 0; }
+  .ready-cols { grid-template-columns: 1fr; }
+  .modal-backdrop { padding: 10px; align-items: flex-end; }
+  .modal, dialog { width: 100%; max-width: 100%; max-height: calc(100dvh - 20px); overflow-y: auto; overscroll-behavior: contain; }
+  .setting-row { flex-direction: column; align-items: stretch; gap: 8px; }
+  .setting-row .input, .setting-row select, select, input[type="text"], input[type="number"] { width: 100%; max-width: 100%; font-size: 16px; }
+  .toast-wrap { z-index: 90; bottom: calc(88px + env(safe-area-inset-bottom)); }
+  .connect-hero { margin-bottom: 12px; padding: 14px !important; } .connect-hero h1 { font-size: 20px !important; } .connect-hero p { font-size: 12.5px !important; line-height: 1.8; } .hero-art { display: none !important; }
+  .method-row { gap: 10px; }
+  .saved-strip { overflow-wrap: break-word; }
+}
