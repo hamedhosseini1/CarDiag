@@ -116,4 +116,8 @@ jobs:
 
           نرم‌افزار آزاد تحت **GPL-3.0-or-later**؛ متن مجوز در [LICENSE](https://github.com/hamedhosseini1/ParsDiag/blob/main/LICENSE) است.
           EOF
-          gh release create v1.0.0 assets/* --repo "$GITHUB_REPOSITORY" --title "ParsDiag — انتشار نسخهٔ ۱٫۰٫۰" --notes-file notes.md
+          if gh release view v1.0.0 --repo $GITHUB_REPOSITORY >/dev/null 2>&1; then
+            gh release upload v1.0.0 assets/* --repo $GITHUB_REPOSITORY --clobber
+          else
+            gh release create v1.0.0 assets/* --repo "$GITHUB_REPOSITORY" --title "ParsDiag — انتشار نسخهٔ ۱٫۰٫۰" --notes-file notes.md
+          fi
