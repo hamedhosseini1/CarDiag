@@ -1,0 +1,37 @@
+name: ParsDiag screenshots
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/screenshots.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build ParsDiagMac and render screenshots
+        run: bash ParsDiagMac/scripts/build_app.sh
+      - name: Copy screenshots into repo
+        run: |
+          ls -la ParsDiagMac/screenshots/
+          mkdir -p docs/assets/screenshots screenshots
+          cp ParsDiagMac/screenshots/* docs/assets/screenshots/
+          cp ParsDiagMac/screenshots/* screenshots/
+          ls -la docs/assets/screenshots/ screenshots/
+      - name: Commit screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f docs/assets/screenshots screenshots
+          if git diff --cached --quiet; then
+            echo "No screenshot changes to commit."
+          else
+            git commit -m "Add ParsDiag screenshots"
+            git push
+          fi
