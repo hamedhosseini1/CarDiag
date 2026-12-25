@@ -37,20 +37,69 @@ jobs:
               (256, "ParsDiagWindows/renderer/assets/icon.png"),
               (512, "ParsDiagAndroid/src/main/ic_launcher-web.png"),
               (192, "ParsDiagAndroid/src/main/res/mipmap-xxxhdpi/ic_launcher.png"),
-              (432, "ParsDiagAndroid/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png"),
-              (432, "ParsDiagAndroid/src/main/res/mipmap-xxxhdpi/ic_launcher_background.png"),
           ]
           for size, path in targets:
               os.makedirs(os.path.dirname(path), exist_ok=True)
               img.resize((size, size), Image.LANCZOS).save(path)
               print(path, size)
+          def gradient(size):
+              top = (11, 59, 96)
+              bottom = (14, 165, 198)
+              out = Image.new("RGBA", (size, size))
+              px = out.load()
+              for y in range(size):
+                  for x in range(size):
+                      t = (x + y) / max(1, (2 * (size - 1)))
+                      px[x, y] = tuple(round(top[i] + (bottom[i] - top[i]) * t) for i in range(3)) + (255,)
+              return out
+          def car_foreground(size):
+              src = img.load()
+              mask = Image.new("L", img.size, 0)
+              mp = mask.load()
+              for y in range(img.size[1]):
+                  for x in range(img.size[0]):
+                      r, g, b, a = src[x, y]
+                      if a > 0 and r > 190 and g > 190 and b > 190:
+                          mp[x, y] = 255
+              bbox = mask.getbbox()
+              print("car bbox", bbox)
+              car = Image.new("RGBA", img.size, (255, 255, 255, 0))
+              car.putalpha(mask)
+              car = car.crop(bbox)
+              target_w = round(size * 0.62)
+              target_h = round(car.size[1] * target_w / car.size[0])
+              car = car.resize((target_w, target_h), Image.LANCZOS)
+              out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+              out.alpha_composite(car, ((size - target_w) // 2, (size - target_h) // 2))
+              return out
           found = sorted(glob.glob("ParsDiagAndroid/src/main/res/**/ic_launcher*.png", recursive=True) + glob.glob("plugin/**/ic_launcher*.png", recursive=True))
           print("Existing launcher icons:", found)
           for path in found:
               with Image.open(path) as old:
                   w = old.size[0]
-              img.resize((w, w), Image.LANCZOS).save(path)
+              if "ic_launcher_background" in path:
+                  gradient(w).save(path)
+              elif "ic_launcher_foreground" in path:
+                  car_foreground(w).save(path)
+              else:
+                  img.resize((w, w), Image.LANCZOS).save(path)
               print(path, w)
+          for path in ["ParsDiagAndroid/src/main/res/mipmap-xxxhdpi/ic_launcher_background.png", "ParsDiagAndroid/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png"]:
+              os.makedirs(os.path.dirname(path), exist_ok=True)
+              (gradient(432) if "background" in path else car_foreground(432)).save(path)
+              print(path, 432)
+          vector = '''<?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+              <group android:scaleX="2.8" android:scaleY="2.8" android:translateX="20.4" android:translateY="20.4">
+                  <path android:fillColor="#FFFFFF" android:pathData="M18.92,6.01C18.72,5.42 18.16,5 17.5,5h-11c-0.66,0 -1.21,0.42 -1.42,1.01L3,12v8c0,0.55 0.45,1 1,1h1c0.55,0 1,-0.45 1,-1v-1h12v1c0,0.55 0.45,1 1,1h1c0.55,0 1,-0.45 1,-1v-8l-2.08,-5.99zM6.5,16c-0.83,0 -1.5,-0.67 -1.5,-1.5S5.67,13 6.5,13s1.5,0.67 1.5,1.5S7.33,16 6.5,16zM17.5,16c-0.83,0 -1.5,-0.67 -1.5,-1.5s0.67,-1.5 1.5,-1.5 1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5zM5,11l1.5,-4.5h11L19,11H5z"/>
+              </group>
+          </vector>
+          '''
+          monos = sorted(glob.glob("ParsDiagAndroid/src/main/res/**/ic_launcher_monochrome.xml", recursive=True) + glob.glob("plugin/**/ic_launcher_monochrome.xml", recursive=True))
+          print("Monochrome icons:", monos)
+          for path in monos:
+              open(path, "w").write(vector)
+              print("wrote", path)
           PY
       - name: Commit icons
         run: |
