@@ -242,7 +242,9 @@ public final class SimulatorTransport: Elm327Transport {
         let stft2 = 1.8 * sin(t * 0.6 + 1.0)
         let ltft2 = 1.1 + 0.4 * sin(t / 9.0)
         let o2 = (0..<9).map { i -> Double in
-            0.45 + 0.33 * sin(t * (2.4 + Double(i % 3) * 0.4) + Double(i) * 1.1)
+            let f: Double = 2.4 + Double(i % 3) * 0.4
+                              let p: Double = Double(i) * 1.1
+                              return 0.45 + 0.33 * sin(t * f + p)
         }
         let battery = 14.1 + 0.15 * sin(t / 3.7) - (rpm > 1500 ? 0.05 : 0.1)
         return Car(
