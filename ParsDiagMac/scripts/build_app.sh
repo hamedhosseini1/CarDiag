@@ -16,7 +16,7 @@ swiftc -O Sources/ParsDiagCore/*.swift Tests/main.swift -o "$BUILD/ParsDiagCoreT
 "$BUILD/ParsDiagCoreTests"
 
 echo "==> [2/6] Compiling ParsDiag (release)"
-swiftc -O -whole-module-optimization -parse-as-library \
+swiftc -O -whole-module-optimization -parse-as-library -target arm64-apple-macos13.0 \
     Sources/ParsDiagCore/*.swift Sources/ParsDiag/*.swift \
     -o "$BUILD/ParsDiag"
 
