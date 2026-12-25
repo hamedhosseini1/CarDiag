@@ -35,7 +35,7 @@ jobs:
               (512, "docs/app/assets/icon-512.png"),
               (192, "docs/app/assets/icon-192.png"),
               (256, "ParsDiagWindows/renderer/assets/icon.png"),
-              (512, "ParsDiagAndroid/src/main/ic_launcher-web.png"),
+              (512, "ParsDiagAndroid/src/main/ic_launcher-web.png"),            (512, "ParsDiagAndroid/src/main/res/drawable/logo.png"),
               (192, "ParsDiagAndroid/src/main/res/mipmap-xxxhdpi/ic_launcher.png"),
           ]
           for size, path in targets:
