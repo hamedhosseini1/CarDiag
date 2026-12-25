@@ -27,7 +27,7 @@ jobs:
           path: ParsDiag-debug.apk
 
   ios:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
       - run: bash scripts/run_core_tests.sh
@@ -41,7 +41,7 @@ jobs:
           if-no-files-found: error
 
   macos:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
       - run: SKIP_SNAPSHOTS=1 bash ParsDiagMac/scripts/build_app.sh
@@ -64,7 +64,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
-      - run: npm test
+      - run: node --test
       - run: node scripts/package.js
       - shell: pwsh
         run: Compress-Archive -Path dist/ParsDiag-win32-x64 -DestinationPath ../ParsDiag-win-x64-1.0.0.zip
