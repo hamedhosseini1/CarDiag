@@ -82,8 +82,8 @@
   .nav-tab.active, .nav-tab[aria-selected="true"] { background: #D9F0F7; color: #0B5A7A; font-weight: 700; }
   .page { padding: 14px 12px 24px; max-width: 100%; }
   .page-title { font-size: 20px; }
-  .card, .status-card, .method-card, .dtc-section, .freeze-card, .connect-hero { background: #fff; border-radius: 16px; border: 1px solid #E1EAF1; box-shadow: 0 2px 10px rgba(11,59,96,.07); }
-  .connect-hero { padding: 18px 16px; text-align: start; }
+  .card, .status-card, .method-card, .dtc-section, .freeze-card { background: #fff; border-radius: 16px; border: 1px solid #E1EAF1; box-shadow: 0 2px 10px rgba(11,59,96,.07); }
+  .connect-hero { padding: 18px 16px; text-align: start; background: linear-gradient(135deg, #0B3B60, #0E5A7A 55%, #0EA5C6); color: #fff; border-radius: 16px; border: none; box-shadow: 0 4px 16px rgba(11,59,96,.25); } .connect-hero h1, .connect-hero p { color: #fff; }
   .connect-hero h1 { font-size: 22px; line-height: 1.5; }
   .hero-art { display: none; }
   .hero-steps { flex-wrap: wrap; }
