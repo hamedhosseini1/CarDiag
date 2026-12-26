@@ -4,6 +4,9 @@ buildscript {
         agp_version = '9.3.1'
     }
     repositories {
+        // Google-hosted Maven Central mirror first: repo.maven.apache.org
+        // rate-limits (HTTP 429) GitHub Actions runners.
+        maven { url = 'https://maven-central.storage-download.googleapis.com/maven2' }
         mavenCentral()
         google()
     }
@@ -14,6 +17,7 @@ buildscript {
 
 allprojects {
     repositories {
+        maven { url = 'https://maven-central.storage-download.googleapis.com/maven2' }
         mavenCentral()
         google()
         maven { url = 'https://jitpack.io' }
