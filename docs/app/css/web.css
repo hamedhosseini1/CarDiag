@@ -186,3 +186,21 @@
   .method-row { gap: 10px; }
   .saved-strip { overflow-wrap: break-word; }
 }
+
+/* Simplified mobile connect screen. */
+@media (max-width: 768px) {
+  .connect-hero { padding: 14px !important; margin-bottom: 10px; }
+  .connect-hero h1 { font-size: 20px !important; margin: 0 !important; }
+  .connect-hero p, .hero-eyebrow, .hero-steps, .hero-art { display: none !important; }
+  .method-row, .method-row.two { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .method-card { padding: 12px !important; gap: 8px; display: flex; flex-direction: column; }
+  .method-head { flex-wrap: nowrap; gap: 10px; align-items: center; }
+  .method-icon, .method-head .ic { width: 36px; height: 36px; flex: none; }
+  .method-title, .method-head h3, .method-head h4 { font-size: 15px; margin: 0; }
+  .method-desc { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; font-size: 12px !important; line-height: 1.7; min-height: 0 !important; margin: 0; }
+  .method-help, .help-text, .footnote, .method-note, .method-card small { display: none !important; }
+  .method-card .btn, .method-card button { width: 100%; min-height: 44px; }
+  .baud-row, .baud-select, .pick-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .baud-row select, .baud-select select, .method-card select { width: auto; flex: 1 1 140px; min-height: 44px; font-size: 16px; }
+  .saved-strip { padding: 10px 12px; font-size: 12.5px; }
+}
